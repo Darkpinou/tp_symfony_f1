@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Driver;
 use App\Entity\Engine;
+use App\Entity\Infraction;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Enum\DriverRole;
@@ -45,6 +46,14 @@ class AppFixtures extends Fixture
                 $team->addDriver($driver);
                 $manager->persist($driver);
             }
+
+            $infraction = (new Infraction())
+                ->setRaceName('Grand Prix de Monaco')
+                ->setDescription('Arrêt au stand non conforme')
+                ->setOccurredAt(new \DateTimeImmutable('2026-06-07'))
+                ->setFineAmount(5000)
+                ->setTeam($team);
+            $manager->persist($infraction);
         }
         $manager->flush();
     }
