@@ -20,7 +20,7 @@ class Driver
     private ?string $firstName = null;
 
     #[ORM\Column(length: 150)]
-    private ?string $Name = null;
+    private ?string $lastName = null;
 
     #[ORM\Column(options: ['default' => 12])]
     private int $licensePoints = 12;
@@ -56,26 +56,26 @@ class Driver
         return $this;
     }
 
-    public function getName(): ?string
+    public function getLastName(): ?string
     {
-        return $this->Name;
+        return $this->lastName;
     }
 
-    public function setName(string $Name): static
+    public function setLastName(string $lastName): static
     {
-        $this->Name = $Name;
+        $this->lastName = $lastName;
 
         return $this;
     }
 
-    public function getLicencePoints(): ?int
+    public function getLicensePoints(): ?int
     {
-        return $this->licencePoints;
+        return $this->licensePoints;
     }
 
-    public function setLicencePoints(int $licencePoints): static
+    public function setLicensePoints(int $licensePoints): static
     {
-        $this->licencePoints = $licencePoints;
+        $this->licensePoints = $licensePoints;
 
         return $this;
     }

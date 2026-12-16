@@ -16,7 +16,7 @@ class Team
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    private ?string $Name = null;
+    private ?string $name = null;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
@@ -40,12 +40,12 @@ class Team
 
     public function getName(): ?string
     {
-        return $this->Name;
+        return $this->name;
     }
 
-    public function setName(string $Name): static
+    public function setName(string $name): static
     {
-        $this->Name = $Name;
+        $this->name = $name;
 
         return $this;
     }
