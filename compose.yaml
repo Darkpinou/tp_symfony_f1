@@ -1,0 +1,19 @@
+services:
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: f1_tp_symfony
+      MYSQL_USER: f1
+      MYSQL_PASSWORD: f1
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    ports:
+      - '127.0.0.1:3312:3306'
+    volumes:
+      - database_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uf1', '-pf1']
+      interval: 5s
+      retries: 20
+
+volumes:
+  database_data:
