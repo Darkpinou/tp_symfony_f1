@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\DriverRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 //ajout des use pour les enums
 use App\Enum\DriverRole;
 use App\Enum\DriverStatus;
@@ -17,9 +18,11 @@ class Driver
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\Length(min: 3, max: 50)]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\Length(min: 3, max: 150)]
     private ?string $lastName = null;
 
     #[ORM\Column(options: ['default' => 12])]

@@ -2,10 +2,13 @@
 
 namespace App\Entity;
 
+use App\Enum\DriverRole;
 use App\Repository\TeamRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: TeamRepository::class)]
 class Team
@@ -16,6 +19,7 @@ class Team
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\Length(min: 3, max: 100)]
     private ?string $name = null;
 
     #[ORM\ManyToOne]
@@ -26,6 +30,7 @@ class Team
      * @var Collection<int, Driver>
      */
     #[ORM\OneToMany(targetEntity: Driver::class, mappedBy: 'team')]
+    #[Assert\Valid]
     private Collection $drivers;
 
     public function __construct()
@@ -90,5 +95,17 @@ class Team
         }
 
         return $this;
+    }
+
+    #[Assert\Callback]
+    public function validateDrivers(ExecutionContextInterface $context): void
+    {
+        if ($this->drivers->count() > 3) {
+            $context->addViolation('Une écurie ne peut pas avoir plus de 3 pilotes.');
+        }
+        $starters = $this->drivers->filter(fn (Driver $driver) => $driver->getRole() === DriverRole::Starter);
+        if ($starters->count() > 2) {
+            $context->addViolation('Une écurie ne peut pas avoir plus de 2 titulaires.');
+        }
     }
 }

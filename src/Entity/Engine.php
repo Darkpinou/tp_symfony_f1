@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\EngineRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EngineRepository::class)]
 class Engine
@@ -14,6 +15,7 @@ class Engine
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\Length(min: 3, max: 100)]
     private ?string $brand = null;
 
     public function getId(): ?int
